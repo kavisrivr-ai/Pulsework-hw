@@ -1,44 +1,45 @@
 // import React from 'react'
 // import Studentcard from '../components/Studentcard'
+import { Button } from "@/components/ui/button"
 import StudentForm from "../components/StudentForm"
 import StudentDetails from "@/components/StudentDetails"
-import { useEffect,useState}from "react" 
+import { useEffect,useState }from "react" 
+import socket from "../services/socket"
 function Dashboard() {
-  const [students, setStudents] = useState([]);
+  // const [students, setStudents] = useState([]);
 
-  useEffect(() => {
-    document.title ="Student count"+students.length
-  },[students])
-  const addStudent=(student)=>{
-    setStudents([...students,student])
-  }
+  // useEffect(() => {
+  //   document.title ="Student count"+students.length
+  // },[students])
+  // const addStudent=(student)=>{
+  //   setStudents([...students,student])
+  // }
+  
+  useEffect(()=>{
+    //connect to backend
+    socket.on("connect",()=>{
+      console.log("Connected to server:",socket.id);
+    });
+    //check connection error
+    socket.on("connect error",(error)=>{
+      console.log("Connected error:",error.message);
+    });
+    //cleanup when component closes
+    return()=>{
+      socket.off("connect");
+      socket.off("connect_error");
+    };
+  },[]);
 
-  return (
-//     <div className="flex-1 bg-green-100 p-6">
-//       <h2 className="mb-5 text-2xl font-bold">
-//         Dashboard
-//       </h2>
-//       <div className="grid grid-cols-3 ">
-//         <Studentcard Name="Kavisri" roll="23"/>
-//         <Studentcard Name="Aswatha" roll="03"/>
-//         <Studentcard Name="Dhanya" roll="07"/>
-//         </div>
-//        </div>
-<>
 
-<h1> Dashboard  </h1>
 
-<p>  Students count : {students.length} </p>
-<StudentForm addOn= {addStudent}/>
-<>
-{students.map((s,index)=>(
-  <StudentDetails key={index}{...s}/>
-
-)
+return(
+  <>
+  
+ <h1>  Student Dashboard  </h1>
+<p> Welcome to Student Management System!</p>
+<p>Check the browser console for Socket.IO connected</p>
+</>
 )}
-</>
-
-</>
-  )}
 
 export default Dashboard
