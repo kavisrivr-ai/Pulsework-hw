@@ -37,9 +37,6 @@ jobs:
         env:
           VITE_API_URL: https://pulsework-hw.onrender.com
           VITE_SOCKET_URL: https://pulsework-hw.onrender.com
-
-
-          # 2. Backend tests
 backend-test:
   name: Backend Tests
   runs-on: ubuntu-latest
